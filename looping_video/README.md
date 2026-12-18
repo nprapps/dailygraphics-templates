@@ -22,7 +22,7 @@ Key files:
 * `synced/` — Final videos should go here. (Note: This does not get committed to the repo. Files are published using a separate syncing process. See further below.)
 * `partials/_video.html` — Template code for muted looping video
 * `video.html` — Sample code for a standalone page for a single image. (More on this below.)
-* `video-hp.html` — Sample code for a standalone page for a single video. (More on this below.)
+* `video-hp.html` — Sample code for a standalone page for a single video. Set up to go to a destination link on click. (More on this below.)
 
 -----
 
@@ -33,6 +33,7 @@ For each video embed you want to create for this project, duplicate `video.html`
 Name it using the `key` for that image in the spreadsheet.
 
 Then, on line 3, where the `data` object is defined, change the last parameter in `COPY.data.video` to the spreadsheet `key` value for this row.
+
 
 -----
 
@@ -98,6 +99,10 @@ node cli sync $PROJECT_SLUG
 Use the `media_base_path` paramter in the `labels` sheet of the spreadsheet to specify where to point to the video files. By default, it points to the local synced folder. However, ESPECIALLY if a video will be embedded on a high-traffic place like the homepage, it might be preferable to upload the video to a different media server.
 
 **NPR users:** Create a folder in `www/assets/multimedia/YYYY/$PROJECT_SLUG` and copy the video files there. Then update the `media_base_path` in the spreadsheet to point to `https://media.npr.org/assets/multimedia/YYYY/$PROJECT_SLUG/`
+
+### Publishing notes for NPR users
+
+Add `video.html` and any other video embeds to the Grove page as responsive embeds. If you're using the homepage video embed (`video_hp.html`), add it to Grove as a standalone responsive embed and notify the homepage editors about its existence and name. The homepage embed is only a workaround override for the homepage; the Grove page still needs a still image in the promo slot for everywhere else.
 
 -----
 
